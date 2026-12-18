@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cbyjymsflivp4"]
+
+[ext_resource type="Script" uid="uid://dpthxrskfcch5" path="res://Player.cs" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://dv0uhojvplh5b" path="res://icon.svg" id="2_onrkg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sh265"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1769291408]
+scale = Vector2(0.3, 0.3)
+collision_layer = 2
+script = ExtResource("1_4flbx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1397177317]
+texture = ExtResource("2_onrkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=198685628]
+shape = SubResource("RectangleShape2D_sh265")
+
+[node name="AttackPivot" type="Node2D" parent="." unique_id=1111877241]
+
+[node name="Hitbox" type="Area2D" parent="AttackPivot" unique_id=1753525009]
+position = Vector2(24, 0)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackPivot/Hitbox" unique_id=1839986668]
+shape = SubResource("RectangleShape2D_onrkg")
+disabled = true
