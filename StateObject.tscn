@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://jrin763nowf3"]
+
+[ext_resource type="Texture2D" uid="uid://dv0uhojvplh5b" path="res://icon.svg" id="1_5wauj"]
+[ext_resource type="Script" uid="uid://flb7mwb7mee7" path="res://StateObject.cs" id="2_l78wm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8v2lc"]
+size = Vector2(138, 133)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1319494872]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=780558602]
+texture = ExtResource("1_5wauj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1859242962]
+position = Vector2(-1, 1.5)
+shape = SubResource("RectangleShape2D_8v2lc")
+
+[node name="Node" type="Node" parent="." unique_id=1838005079]
+script = ExtResource("2_l78wm")
+ActiveInStates = PackedInt32Array(1)
