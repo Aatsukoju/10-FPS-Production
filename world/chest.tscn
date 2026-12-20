@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cph6ppfem28hr"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_rjg68"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hrtfk"]
+
+[node name="Chest" type="Area2D" unique_id=520521099]
+collision_layer = 16
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1256856649]
+modulate = Color(1, 0.6649658, 0.06588107, 1)
+texture = SubResource("PlaceholderTexture2D_rjg68")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1729902024]
+shape = SubResource("RectangleShape2D_hrtfk")

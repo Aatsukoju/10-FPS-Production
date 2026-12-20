@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dleelpneqnbk0"]
+
+[ext_resource type="PackedScene" uid="uid://fivuuynr0r1w" path="res://world/Wall.tscn" id="1_lum07"]
+
+[node name="TestRoom" type="Node2D" unique_id=1262940592]
+
+[node name="Ground" type="ColorRect" parent="." unique_id=694268600]
+z_index = -10
+offset_right = 480.0
+offset_bottom = 270.0
+color = Color(1, 0.27343917, 0.93710524, 1)
+
+[node name="World" type="Node2D" parent="." unique_id=502129446]
+y_sort_enabled = true
+
+[node name="Wall" parent="World" unique_id=1562514133 instance=ExtResource("1_lum07")]
+position = Vector2(128, 96)
+
+[node name="Wall2" parent="World" unique_id=862370068 instance=ExtResource("1_lum07")]
+position = Vector2(192, 32)

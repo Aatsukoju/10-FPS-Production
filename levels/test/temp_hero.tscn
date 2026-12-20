@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b4u3mqxnriyob"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_is07l"]
+size = Vector2(10, 6)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_glt1k"]
+size = Vector2(16, 32)
+
+[node name="TempHero" type="CharacterBody2D" unique_id=1467540809]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=174852704]
+modulate = Color(0.18734056, 0.17197526, 1, 1)
+shape = SubResource("RectangleShape2D_is07l")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1872117000]
+texture = SubResource("PlaceholderTexture2D_glt1k")
+offset = Vector2(0, -16)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1900716973]
+position_smoothing_enabled = true
