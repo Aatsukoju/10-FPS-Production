@@ -27,6 +27,7 @@ public partial class Player : CharacterBody2D
 	[Export] public float ShakeStrength = 2.0f;
 	[Export] public float ShakeDuration = 0.2f;
 	private CameraShake _cameraShake;
+	private Vector2 _attackDirection = Vector2.Zero;
 	public override void _Ready()
 	{
 		_cameraShake = GetNode<CameraShake>("Camera2D");
@@ -97,8 +98,9 @@ public partial class Player : CharacterBody2D
 		_attackCooldownTimer -= deltaTime;
 		if (Input.IsActionJustPressed("attack")&&!_isAttacking && _attackCooldownTimer <= 0.0f&& !_isDashing)
 		{
-			 Velocity = _lastDirection * AttackLungeSpeed;
-			_attackPivot.Rotation = _lastDirection.Angle();
+			_attackDirection = _lastDirection;
+			 Velocity = _attackDirection * AttackLungeSpeed;
+			_attackPivot.Rotation = _attackDirection.Angle();
 			_isAttacking = true;
 			_attackTimer = AttackDuration;
 			_attackCooldownTimer = AttackCooldown;
@@ -125,7 +127,7 @@ public partial class Player : CharacterBody2D
 		{
 			if (body is IHittable hittable)
 			{
-				hittable.TakeHit(1, _lastDirection );
+				hittable.TakeHit(1, _attackDirection );
 				Hitstop();
 				GD.Print("Hit " + body.Name);
 			}
