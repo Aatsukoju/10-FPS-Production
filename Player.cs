@@ -28,6 +28,9 @@ public partial class Player : CharacterBody2D
 	[Export] public float ShakeDuration = 0.2f;
 	private CameraShake _cameraShake;
 	private Vector2 _attackDirection = Vector2.Zero;
+	[Export] public float InputBufferTime=0.15f;
+	private float _attackBufferTimer=0;
+	private float _dashBufferTimer=0;
 	public override void _Ready()
 	{
 		_cameraShake = GetNode<CameraShake>("Camera2D");
@@ -60,8 +63,13 @@ public partial class Player : CharacterBody2D
 	private void HandleDash(float deltaTime)
 	{
 		_dashCooldownTimer -= deltaTime;
-		if (Input.IsActionJustPressed("dash") && _dashCooldownTimer <= 0.0f && !_isDashing)
+		if(Input.IsActionJustPressed("dash"))
+		_dashBufferTimer = InputBufferTime;
+		else
+		_dashBufferTimer -= deltaTime;
+		if (_dashBufferTimer > 0 && _dashCooldownTimer <= 0.0f && !_isDashing)
 		{
+			_dashBufferTimer = 0;
 			if (_isAttacking)
 			EndAttack();
 			_isDashing = true;
@@ -96,8 +104,13 @@ public partial class Player : CharacterBody2D
 	private void HandleAttack(float deltaTime)
 	{
 		_attackCooldownTimer -= deltaTime;
-		if (Input.IsActionJustPressed("attack")&&!_isAttacking && _attackCooldownTimer <= 0.0f&& !_isDashing)
+		if(Input.IsActionJustPressed("attack"))
+		_attackBufferTimer = InputBufferTime;
+		else
+		_attackBufferTimer -= deltaTime;
+		if (_attackBufferTimer > 0 && !_isAttacking && _attackCooldownTimer <= 0.0f && !_isDashing)
 		{
+			_attackBufferTimer = 0;
 			_attackDirection = _lastDirection;
 			 Velocity = _attackDirection * AttackLungeSpeed;
 			_attackPivot.Rotation = _attackDirection.Angle();
