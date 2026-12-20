@@ -23,8 +23,13 @@ public partial class Player : CharacterBody2D
 	private float _attackTimer = 0.0f;
 	private float _attackCooldownTimer = 0.0f;
 	[Export] public float AttackLungeSpeed = 150.0f;
+	[Export] public float HitstopDuration = 0.05f;
+	[Export] public float ShakeStrength = 2.0f;
+	[Export] public float ShakeDuration = 0.2f;
+	private CameraShake _cameraShake;
 	public override void _Ready()
 	{
+		_cameraShake = GetNode<CameraShake>("Camera2D");
 		_attackPivot = GetNode<Node2D>("AttackPivot");
 		_hitbox = _attackPivot.GetNode<Area2D>("Hitbox");
 		_attackShape = _hitbox.GetNode<CollisionShape2D>("CollisionShape2D");	
@@ -121,8 +126,18 @@ public partial class Player : CharacterBody2D
 			if (body is IHittable hittable)
 			{
 				hittable.TakeHit(1, _lastDirection );
+				Hitstop();
 				GD.Print("Hit " + body.Name);
 			}
 		}
+	}
+	private async void Hitstop()
+	{
+		Engine.TimeScale = 0.0;
+		SceneTreeTimer timer = GetTree().CreateTimer(HitstopDuration,true,false,true);
+		_cameraShake.Shake(duration: ShakeDuration, strength: ShakeStrength);
+		await ToSignal(timer,SceneTreeTimer.SignalName.Timeout);
+		
+		Engine.TimeScale = 1.0;
 	}
 }

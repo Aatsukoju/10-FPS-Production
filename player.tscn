@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dpthxrskfcch5" path="res://Player.cs" id="1_4flbx"]
 [ext_resource type="Texture2D" uid="uid://dv0uhojvplh5b" path="res://icon.svg" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://d023gsq4r5te4" path="res://CameraShake.cs" id="3_i3pqv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sh265"]
 
@@ -28,3 +29,6 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackPivot/Hitbox" unique_id=1839986668]
 shape = SubResource("RectangleShape2D_onrkg")
 disabled = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1905509112]
+script = ExtResource("3_i3pqv")
