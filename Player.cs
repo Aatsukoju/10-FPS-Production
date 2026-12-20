@@ -19,7 +19,7 @@ public partial class Player : CharacterBody2D
 	private CollisionShape2D _attackShape;
 	[Export] public float AttackDuration = 0.15f;
 	[Export] public float AttackCooldown = 0.3f;
-	private  bool _isAttacking = false;
+	private bool _isAttacking = false;
 	private float _attackTimer = 0.0f;
 	private float _attackCooldownTimer = 0.0f;
 	[Export] public float AttackLungeSpeed = 150.0f;
@@ -28,16 +28,17 @@ public partial class Player : CharacterBody2D
 	[Export] public float ShakeDuration = 0.2f;
 	private CameraShake _cameraShake;
 	private Vector2 _attackDirection = Vector2.Zero;
-	[Export] public float InputBufferTime=0.15f;
-	private float _attackBufferTimer=0;
-	private float _dashBufferTimer=0;
+	[Export] public float InputBufferTime = 0.15f;
+	private float _attackBufferTimer = 0;
+	private float _dashBufferTimer = 0;
 	public override void _Ready()
 	{
 		_cameraShake = GetNode<CameraShake>("Camera2D");
 		_attackPivot = GetNode<Node2D>("AttackPivot");
 		_hitbox = _attackPivot.GetNode<Area2D>("Hitbox");
-		_attackShape = _hitbox.GetNode<CollisionShape2D>("CollisionShape2D");	
+		_attackShape = _hitbox.GetNode<CollisionShape2D>("CollisionShape2D");
 		_hitbox.BodyEntered += OnHitboxBodyEntered;
+		StateManager.Instance.StateChanged += OnStateChanged;
 	}
 
 
@@ -48,6 +49,7 @@ public partial class Player : CharacterBody2D
 		HandleDash(deltaTime);
 		HandleMovement(deltaTime);
 		HandleAttack(deltaTime);
+		HandleStateChange();
 		MoveAndSlide();
 	}
 
@@ -63,15 +65,15 @@ public partial class Player : CharacterBody2D
 	private void HandleDash(float deltaTime)
 	{
 		_dashCooldownTimer -= deltaTime;
-		if(Input.IsActionJustPressed("dash"))
-		_dashBufferTimer = InputBufferTime;
+		if (Input.IsActionJustPressed("dash"))
+			_dashBufferTimer = InputBufferTime;
 		else
-		_dashBufferTimer -= deltaTime;
+			_dashBufferTimer -= deltaTime;
 		if (_dashBufferTimer > 0 && _dashCooldownTimer <= 0.0f && !_isDashing)
 		{
 			_dashBufferTimer = 0;
 			if (_isAttacking)
-			EndAttack();
+				EndAttack();
 			_isDashing = true;
 			_dashTimer = DashDuration;
 			_dashCooldownTimer = DashCooldown;
@@ -89,7 +91,7 @@ public partial class Player : CharacterBody2D
 
 	private void HandleMovement(float deltaTime)
 	{
-		if (_isDashing|| _isAttacking) return;
+		if (_isDashing || _isAttacking) return;
 
 		if (_inputDirection != Vector2.Zero)
 		{
@@ -104,15 +106,15 @@ public partial class Player : CharacterBody2D
 	private void HandleAttack(float deltaTime)
 	{
 		_attackCooldownTimer -= deltaTime;
-		if(Input.IsActionJustPressed("attack"))
-		_attackBufferTimer = InputBufferTime;
+		if (Input.IsActionJustPressed("attack"))
+			_attackBufferTimer = InputBufferTime;
 		else
-		_attackBufferTimer -= deltaTime;
+			_attackBufferTimer -= deltaTime;
 		if (_attackBufferTimer > 0 && !_isAttacking && _attackCooldownTimer <= 0.0f && !_isDashing)
 		{
 			_attackBufferTimer = 0;
 			_attackDirection = _lastDirection;
-			 Velocity = _attackDirection * AttackLungeSpeed;
+			Velocity = _attackDirection * AttackLungeSpeed;
 			_attackPivot.Rotation = _attackDirection.Angle();
 			_isAttacking = true;
 			_attackTimer = AttackDuration;
@@ -123,7 +125,7 @@ public partial class Player : CharacterBody2D
 		if (_isAttacking)
 		{
 			_attackTimer -= deltaTime;
-			Velocity=Velocity.MoveToward(Vector2.Zero, Friction * deltaTime);
+			Velocity = Velocity.MoveToward(Vector2.Zero, Friction * deltaTime);
 			if (_attackTimer <= 0.0f)
 				EndAttack();
 		}
@@ -140,7 +142,7 @@ public partial class Player : CharacterBody2D
 		{
 			if (body is IHittable hittable)
 			{
-				hittable.TakeHit(1, _attackDirection );
+				hittable.TakeHit(1, _attackDirection);
 				Hitstop();
 				GD.Print("Hit " + body.Name);
 			}
@@ -149,10 +151,25 @@ public partial class Player : CharacterBody2D
 	private async void Hitstop()
 	{
 		Engine.TimeScale = 0.0;
-		SceneTreeTimer timer = GetTree().CreateTimer(HitstopDuration,true,false,true);
+		SceneTreeTimer timer = GetTree().CreateTimer(HitstopDuration, true, false, true);
 		_cameraShake.Shake(duration: ShakeDuration, strength: ShakeStrength);
-		await ToSignal(timer,SceneTreeTimer.SignalName.Timeout);
-		
+		await ToSignal(timer, SceneTreeTimer.SignalName.Timeout);
+
 		Engine.TimeScale = 1.0;
+	}
+	private void HandleStateChange()
+	{
+		if (Input.IsActionJustPressed("change_state"))
+		{
+			StateManager.Instance.TrySwitch();
+		}
+	}
+	private void OnStateChanged(int newState)
+	{
+		GD.Print($"State changed to: {newState}");
+	}
+	public override void _ExitTree()
+	{
+		StateManager.Instance.StateChanged -= OnStateChanged;
 	}
 }
