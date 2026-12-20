@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://5xlnav1nqrhj"]
+
+[ext_resource type="PackedScene" uid="uid://cbyjymsflivp4" path="res://player.tscn" id="1_haekg"]
+[ext_resource type="PackedScene" uid="uid://d0chxl3evoy2n" path="res://dummy.tscn" id="2_oein3"]
+[ext_resource type="PackedScene" uid="uid://jrin763nowf3" path="res://StateObject.tscn" id="3_u3p1o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_haekg"]
+size = Vector2(142.5, 99.5)
+
+[node name="TestArena" type="Node2D" unique_id=103936324]
+
+[node name="Player" parent="." unique_id=1769291408 instance=ExtResource("1_haekg")]
+position = Vector2(200, 200)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=87006716]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=772603329]
+position = Vector2(232.5, 38.5)
+shape = SubResource("RectangleShape2D_haekg")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=859575144]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=740078178]
+position = Vector2(76, 145)
+shape = SubResource("RectangleShape2D_haekg")
+
+[node name="Dummy" parent="." unique_id=1698638080 instance=ExtResource("2_oein3")]
+position = Vector2(384, 147)
+
+[node name="StaticBody2D3" parent="." unique_id=1319494872 instance=ExtResource("3_u3p1o")]
+position = Vector2(749, 89)
+
+[node name="StaticBody2D4" parent="." unique_id=833089827 instance=ExtResource("3_u3p1o")]
+position = Vector2(582, 94)
+
+[node name="Node" parent="StaticBody2D4" index="2" unique_id=1838005079]
+ActiveInStates = PackedInt32Array(0)
+
+[editable path="StaticBody2D4"]

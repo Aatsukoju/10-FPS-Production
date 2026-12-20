@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d0chxl3evoy2n"]
+
+[ext_resource type="Script" uid="uid://kqxmxx6ajasp" path="res://Dummy.cs" id="1_gtj52"]
+[ext_resource type="Texture2D" uid="uid://dv0uhojvplh5b" path="res://icon.svg" id="2_xmspm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xmspm"]
+size = Vector2(128, 128)
+
+[node name="Dummy" type="CharacterBody2D" unique_id=1698638080]
+position = Vector2(33, 63)
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_gtj52")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=160260675]
+texture = ExtResource("2_xmspm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1510289796]
+position = Vector2(2, 1)
+shape = SubResource("RectangleShape2D_xmspm")
