@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cbyjymsflivp4"]
 
-[ext_resource type="Script" uid="uid://dpthxrskfcch5" path="res://Player.cs" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://dpthxrskfcch5" path="res://player/Player.cs" id="1_4flbx"]
 [ext_resource type="Texture2D" uid="uid://dv0uhojvplh5b" path="res://icon.svg" id="2_onrkg"]
-[ext_resource type="Script" uid="uid://d023gsq4r5te4" path="res://CameraShake.cs" id="3_i3pqv"]
+[ext_resource type="Script" uid="uid://d023gsq4r5te4" path="res://player/CameraShake.cs" id="3_i3pqv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sh265"]
 

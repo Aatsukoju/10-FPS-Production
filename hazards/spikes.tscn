@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b47ddh3xqb4cb"]
+
+[ext_resource type="Script" uid="uid://b28dnafhf2ohb" path="res://hazards/Spikes.cs" id="1_cl46g"]
+[ext_resource type="Texture2D" uid="uid://dv0uhojvplh5b" path="res://icon.svg" id="2_ootm1"]
+[ext_resource type="Script" uid="uid://flb7mwb7mee7" path="res://states/StateObject.cs" id="3_jmywx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jmywx"]
+size = Vector2(128, 135)
+
+[node name="Spikes" type="Area2D" unique_id=826344465]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_cl46g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1365095404]
+modulate = Color(1, 0.14526182, 0.17510986, 1)
+texture = ExtResource("2_ootm1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=173195659]
+position = Vector2(4, 2.5)
+shape = SubResource("RectangleShape2D_jmywx")
+
+[node name="StateObject" type="Node" parent="." unique_id=758913388]
+script = ExtResource("3_jmywx")

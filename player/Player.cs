@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class Player : CharacterBody2D
+public partial class Player : CharacterBody2D, IHittable
 {
 	[Export] public float Speed = 300.0f;
 	[Export] public float Acceleration = 1500.0f;
@@ -31,8 +31,17 @@ public partial class Player : CharacterBody2D
 	[Export] public float InputBufferTime = 0.15f;
 	private float _attackBufferTimer = 0;
 	private float _dashBufferTimer = 0;
+	[Signal] public delegate void HealthChangedEventHandler(int current, int max);
+	[Export] public int MaxHealth = 5;
+	[Export] public float HurtInvulnerabilityDuration = 0.8f;
+	[Export] public float HurtKnockbackForce = 200.0f;
+	private int _currentHealth;
+	private float _invulnerabilityTimer = 0.0f;
+	private Sprite2D _sprite;
 	public override void _Ready()
 	{
+		_currentHealth = MaxHealth;
+		_sprite = GetNode<Sprite2D>("Sprite2D");
 		_cameraShake = GetNode<CameraShake>("Camera2D");
 		_attackPivot = GetNode<Node2D>("AttackPivot");
 		_hitbox = _attackPivot.GetNode<Area2D>("Hitbox");
@@ -50,6 +59,7 @@ public partial class Player : CharacterBody2D
 		HandleMovement(deltaTime);
 		HandleAttack(deltaTime);
 		HandleStateChange();
+		HandleInvulnerability(deltaTime);
 		MoveAndSlide();
 	}
 
@@ -171,5 +181,34 @@ public partial class Player : CharacterBody2D
 	public override void _ExitTree()
 	{
 		StateManager.Instance.StateChanged -= OnStateChanged;
+	}
+	public void TakeHit(int damage, Vector2 direction)
+	{
+		if (_invulnerabilityTimer > 0)
+			return;
+		_invulnerabilityTimer = HurtInvulnerabilityDuration;
+		_currentHealth -= damage;
+		Velocity = direction.Normalized() * HurtKnockbackForce;
+		EmitSignal(SignalName.HealthChanged, _currentHealth, MaxHealth);
+		if (_currentHealth <= 0)
+			Die();
+	}
+	private void Die()
+	{
+		GD.Print("Player has died.");
+		GetTree().CallDeferred(SceneTree.MethodName.ReloadCurrentScene); 
+		// Implement death logic here (e.g., respawn, game over screen)
+	}
+	private void HandleInvulnerability(float deltaTime)
+	{
+		if (_invulnerabilityTimer > 0)
+		{
+			_invulnerabilityTimer -= deltaTime;
+			_sprite.Visible = Mathf.PosMod(_invulnerabilityTimer, 0.1f) > 0.05f; // Flicker effect
+		}
+		else
+		{
+			_sprite.Visible = true;
+		}
 	}
 }
