@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://d0chxl3evoy2n" path="res://enemies/dummy.tscn" id="2_oein3"]
 [ext_resource type="PackedScene" uid="uid://jrin763nowf3" path="res://states/StateObject.tscn" id="3_u3p1o"]
 [ext_resource type="Script" uid="uid://cyyn6sbhunfmn" path="res://states/StateTint.cs" id="4_ejsf8"]
+[ext_resource type="PackedScene" uid="uid://b47ddh3xqb4cb" path="res://hazards/spikes.tscn" id="5_dn58s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_haekg"]
 size = Vector2(142.5, 99.5)
@@ -40,5 +41,8 @@ ActiveInStates = PackedInt32Array(0)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1913280139]
 script = ExtResource("4_ejsf8")
+
+[node name="Spikes" parent="." unique_id=826344465 instance=ExtResource("5_dn58s")]
+position = Vector2(592, 293)
 
 [editable path="StaticBody2D4"]
