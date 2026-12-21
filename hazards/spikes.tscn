@@ -20,5 +20,5 @@ texture = ExtResource("2_ootm1")
 position = Vector2(4, 2.5)
 shape = SubResource("RectangleShape2D_jmywx")
 
-[node name="Node" type="Node" parent="." unique_id=758913388]
+[node name="StateObject" type="Node" parent="." unique_id=758913388]
 script = ExtResource("3_jmywx")
