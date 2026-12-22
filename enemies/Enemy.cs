@@ -50,6 +50,13 @@ public partial class Enemy : CharacterBody2D, IHittable
         int state = StateManager.Instance.CurrentState;
         float[] multipliers = Data.DamageTakenByState;
         float multiplier = state < multipliers.Length ? multipliers[state] : 1f; // немає запису для стану = звичайна шкода
+           foreach(Node child in GetChildren())
+        {
+            if(child is IHitModifier modifier)
+            {
+                damage = modifier.ModifyHit(damage, state);
+            }
+        }
         int adjustedDamage = Mathf.RoundToInt(damage * multiplier);
         _health -= adjustedDamage;
         EmitSignal(SignalName.HealthChanged, _health, Data.MaxHealth);

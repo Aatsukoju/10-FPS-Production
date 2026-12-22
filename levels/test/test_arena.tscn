@@ -5,9 +5,16 @@
 [ext_resource type="PackedScene" uid="uid://jrin763nowf3" path="res://states/StateObject.tscn" id="3_u3p1o"]
 [ext_resource type="Script" uid="uid://cyyn6sbhunfmn" path="res://states/StateTint.cs" id="4_ejsf8"]
 [ext_resource type="PackedScene" uid="uid://b47ddh3xqb4cb" path="res://hazards/spikes.tscn" id="5_dn58s"]
+[ext_resource type="PackedScene" uid="uid://cx8u8nmdsfet3" path="res://enemies/shield_dummy.tscn" id="6_17ikd"]
+[ext_resource type="Script" uid="uid://b8ofs88ex5llb" path="res://enemies/EnemyData.cs" id="7_uh715"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_haekg"]
 size = Vector2(142.5, 99.5)
+
+[sub_resource type="Resource" id="Resource_k40l0"]
+script = ExtResource("7_uh715")
+DamageTakenByState = PackedFloat32Array(0, 1)
+metadata/_custom_type_script = "uid://b8ofs88ex5llb"
 
 [node name="TestArena" type="Node2D" unique_id=103936324]
 
@@ -44,5 +51,11 @@ script = ExtResource("4_ejsf8")
 
 [node name="Spikes" parent="." unique_id=826344465 instance=ExtResource("5_dn58s")]
 position = Vector2(592, 293)
+
+[node name="CharacterBody2D" parent="." unique_id=1900964518 instance=ExtResource("6_17ikd")]
+position = Vector2(71, 263)
+collision_layer = 4
+collision_mask = 5
+Data = SubResource("Resource_k40l0")
 
 [editable path="StaticBody2D4"]
