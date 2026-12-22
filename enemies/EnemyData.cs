@@ -14,6 +14,9 @@ public partial class EnemyData : Resource
 	[Export] public float KnockbackForce { get; set; } = 400f;
 	[Export] public float Friction { get; set; } = 1500f;
 	[Export] public float FlashDuration { get; set; } = 0.1f;
+	// Значення більші за 1 роблять спрайт яскравішим за норму.
+	[Export] public Color HitFlashColor { get; set; } = new Color(3f, 3f, 3f);
+	[Export] public Color BlockedFlashColor { get; set; } = new Color(0.5f, 0.5f, 1f);
 
 	[ExportGroup("Стани")]
 	// Індекс = номер стану. 1.0 = звичайна шкода, 0 = імунітет.

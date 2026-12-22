@@ -58,10 +58,13 @@ public partial class Enemy : CharacterBody2D, IHittable
             }
         }
         int adjustedDamage = Mathf.RoundToInt(damage * multiplier);
+        bool blocked = adjustedDamage  <= 0;
+        Color flashColor = blocked ? Data.BlockedFlashColor : Data.HitFlashColor;
         _health -= adjustedDamage;
+		if(!blocked)
         EmitSignal(SignalName.HealthChanged, _health, Data.MaxHealth);
-		Velocity += knockback * Data.KnockbackForce;
-		_sprite.Modulate = new Color(3, 3, 3); 
+		Velocity += blocked ? Vector2.Zero : knockback * Data.KnockbackForce;
+		_sprite.Modulate = flashColor;
 		Tween tween = CreateTween();
 		tween.TweenProperty(_sprite, "modulate", Colors.White, Data.FlashDuration);
         if(_health <= 0)
