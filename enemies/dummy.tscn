@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://d0chxl3evoy2n"]
 
 [ext_resource type="Script" uid="uid://kqxmxx6ajasp" path="res://enemies/Dummy.cs" id="1_gtj52"]
+[ext_resource type="Script" uid="uid://b8ofs88ex5llb" path="res://enemies/EnemyData.cs" id="2_eqjt0"]
 [ext_resource type="Texture2D" uid="uid://dv0uhojvplh5b" path="res://icon.svg" id="2_xmspm"]
+
+[sub_resource type="Resource" id="Resource_uo6cn"]
+script = ExtResource("2_eqjt0")
+metadata/_custom_type_script = "uid://b8ofs88ex5llb"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xmspm"]
 size = Vector2(128, 128)
@@ -11,6 +16,7 @@ position = Vector2(33, 63)
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_gtj52")
+Data = SubResource("Resource_uo6cn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=160260675]
 texture = ExtResource("2_xmspm")
