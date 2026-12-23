@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ffi5ctui1l12"]
+
+[ext_resource type="Script" uid="uid://b0ywh8gbnf2rl" path="res://enemies/components/ShooterComponent.cs" id="1_ceg6t"]
+[ext_resource type="Script" uid="uid://d2gx257drg60b" path="res://enemies/Enemy.cs" id="1_el8p4"]
+[ext_resource type="Script" uid="uid://b8ofs88ex5llb" path="res://enemies/EnemyData.cs" id="2_5ftd6"]
+[ext_resource type="PackedScene" uid="uid://d12ko3ck0r4k5" path="res://combat/projectiles/state_projectile.tscn" id="2_xxk6p"]
+[ext_resource type="Texture2D" uid="uid://dv0uhojvplh5b" path="res://icon.svg" id="3_hhdeg"]
+
+[sub_resource type="Resource" id="Resource_gew2k"]
+script = ExtResource("2_5ftd6")
+metadata/_custom_type_script = "uid://b8ofs88ex5llb"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c142e"]
+size = Vector2(128, 128)
+
+[node name="Shooter" type="CharacterBody2D" unique_id=1846694467]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_el8p4")
+Data = SubResource("Resource_gew2k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2072445135]
+texture = ExtResource("3_hhdeg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=334760939]
+shape = SubResource("RectangleShape2D_c142e")
+
+[node name="ShooterComponent" type="Node2D" parent="." unique_id=879763667]
+script = ExtResource("1_ceg6t")
+ProjectileScene = ExtResource("2_xxk6p")

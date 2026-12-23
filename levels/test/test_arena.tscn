@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b47ddh3xqb4cb" path="res://hazards/spikes.tscn" id="5_dn58s"]
 [ext_resource type="PackedScene" uid="uid://cx8u8nmdsfet3" path="res://enemies/shield_dummy.tscn" id="6_17ikd"]
 [ext_resource type="Script" uid="uid://b8ofs88ex5llb" path="res://enemies/EnemyData.cs" id="7_uh715"]
-[ext_resource type="PackedScene" uid="uid://d12ko3ck0r4k5" path="res://combat/projectiles/state_projectile.tscn" id="8_uh715"]
+[ext_resource type="PackedScene" uid="uid://ffi5ctui1l12" path="res://enemies/shooter.tscn" id="8_uh715"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_haekg"]
 size = Vector2(142.5, 99.5)
@@ -20,7 +20,7 @@ metadata/_custom_type_script = "uid://b8ofs88ex5llb"
 [node name="TestArena" type="Node2D" unique_id=103936324]
 
 [node name="Player" parent="." unique_id=1769291408 instance=ExtResource("1_haekg")]
-position = Vector2(1108, 211)
+position = Vector2(1097, 225)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=87006716]
 
@@ -57,7 +57,7 @@ position = Vector2(592, 293)
 position = Vector2(71, 263)
 Data = SubResource("Resource_k40l0")
 
-[node name="StateProjectile" parent="." unique_id=398884097 instance=ExtResource("8_uh715")]
-position = Vector2(890, 216)
+[node name="Shooter" parent="." unique_id=1846694467 instance=ExtResource("8_uh715")]
+position = Vector2(1228, 222)
 
 [editable path="StaticBody2D4"]
