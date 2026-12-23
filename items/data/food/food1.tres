@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b2mxwwtfdp140"]
+
+[ext_resource type="Script" uid="uid://b0o21o3plmkd" path="res://items/ItemData.cs" id="1_k813p"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_536so"]
+size = Vector2(10, 10)
+
+[resource]
+script = ExtResource("1_k813p")
+Id = "food"
+DisplayName = "Treat"
+Icon = SubResource("PlaceholderTexture2D_536so")
+Type = 1
+HealAmount = 25
+metadata/_custom_type_script = "uid://b0o21o3plmkd"

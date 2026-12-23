@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cph6ppfem28hr"]
 
+[ext_resource type="Script" uid="uid://c3a4d4q50x7fn" path="res://items/Chest.cs" id="1_glt1k"]
+
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_rjg68"]
 size = Vector2(16, 16)
 
@@ -8,6 +10,7 @@ size = Vector2(16, 16)
 [node name="Chest" type="Area2D" unique_id=520521099]
 collision_layer = 16
 collision_mask = 2
+script = ExtResource("1_glt1k")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1256856649]
 modulate = Color(1, 0.6649658, 0.06588107, 1)

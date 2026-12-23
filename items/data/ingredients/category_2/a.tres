@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dg7tksla8vjon"]
+
+[ext_resource type="Script" uid="uid://b0o21o3plmkd" path="res://items/ItemData.cs" id="1_3t07t"]
+
+[resource]
+script = ExtResource("1_3t07t")
+metadata/_custom_type_script = "uid://b0o21o3plmkd"

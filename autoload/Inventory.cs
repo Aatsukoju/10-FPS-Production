@@ -1,7 +1,7 @@
 using Godot;
 using System.Collections.Generic;
 
-namespace METANOIA.autoload;
+//namespace METANOIA.autoload;
 
 public partial class Inventory : Node
 {

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://blhrkam2gcqxa"]
+
+[ext_resource type="Script" uid="uid://b0o21o3plmkd" path="res://items/ItemData.cs" id="1_04sgj"]
+
+[resource]
+script = ExtResource("1_04sgj")
+Id = "cd"
+DisplayName = "cooldown potion"
+Type = 2
+metadata/_custom_type_script = "uid://b0o21o3plmkd"

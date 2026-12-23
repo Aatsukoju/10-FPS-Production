@@ -1,6 +1,18 @@
 [gd_scene format=3 uid="uid://dleelpneqnbk0"]
 
 [ext_resource type="PackedScene" uid="uid://fivuuynr0r1w" path="res://world/Wall.tscn" id="1_lum07"]
+[ext_resource type="PackedScene" uid="uid://cbyjymsflivp4" path="res://player.tscn" id="2_rjg68"]
+[ext_resource type="PackedScene" uid="uid://cph6ppfem28hr" path="res://world/chest.tscn" id="3_os7cp"]
+[ext_resource type="Script" uid="uid://ho22g2c01j0v" path="res://items/LootEntry.cs" id="4_qaq4g"]
+[ext_resource type="Resource" uid="uid://bl4b15q3mn6x2" path="res://items/data/food/food2.tres" id="5_6cx1n"]
+[ext_resource type="PackedScene" uid="uid://cy7j78qtih4be" path="res://world/Pickup.tscn" id="6_f3mwa"]
+[ext_resource type="Resource" uid="uid://b2ylheh2vho1o" path="res://items/data/keys/key.tres" id="7_4n1u2"]
+
+[sub_resource type="Resource" id="Resource_xvcwn"]
+script = ExtResource("4_qaq4g")
+Item = ExtResource("5_6cx1n")
+MaxAmount = 2
+metadata/_custom_type_script = "uid://ho22g2c01j0v"
 
 [node name="TestRoom" type="Node2D" unique_id=1262940592]
 
@@ -18,3 +30,14 @@ position = Vector2(128, 96)
 
 [node name="Wall2" parent="World" unique_id=862370068 instance=ExtResource("1_lum07")]
 position = Vector2(192, 32)
+
+[node name="Player" parent="World" unique_id=1769291408 instance=ExtResource("2_rjg68")]
+position = Vector2(16, 16)
+
+[node name="Chest" parent="World" unique_id=520521099 instance=ExtResource("3_os7cp")]
+position = Vector2(272, 112)
+Loot = Array[ExtResource("4_qaq4g")]([SubResource("Resource_xvcwn")])
+
+[node name="Pickup" parent="World" unique_id=1456099227 instance=ExtResource("6_f3mwa")]
+position = Vector2(192, 176)
+Item = ExtResource("7_4n1u2")
