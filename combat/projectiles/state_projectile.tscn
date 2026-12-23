@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d12ko3ck0r4k5"]
+
+[ext_resource type="Script" uid="uid://20v8441q7as7" path="res://combat/projectiles/StateProjectile.cs" id="1_n22dd"]
+[ext_resource type="Texture2D" uid="uid://dv0uhojvplh5b" path="res://icon.svg" id="2_n5p8n"]
+[ext_resource type="Script" uid="uid://flb7mwb7mee7" path="res://states/StateObject.cs" id="3_n5p8n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nmokl"]
+size = Vector2(24, 25)
+
+[node name="StateProjectile" type="Area2D" unique_id=398884097]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("1_n22dd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1099713840]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_n5p8n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=943294868]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_nmokl")
+
+[node name="StateObject" type="Node" parent="." unique_id=258589574]
+script = ExtResource("3_n5p8n")
