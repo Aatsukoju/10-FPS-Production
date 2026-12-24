@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b8ofs88ex5llb" path="res://enemies/EnemyData.cs" id="2_k73jn"]
 [ext_resource type="Texture2D" uid="uid://dv0uhojvplh5b" path="res://icon.svg" id="2_m2ta7"]
 [ext_resource type="Script" uid="uid://dlv5peofvv5ps" path="res://enemies/components/ShieldComponent.cs" id="3_k73jn"]
+[ext_resource type="Script" uid="uid://cuh7pb5irhfqa" path="res://enemies/components/MeleeComponent.cs" id="4_melee"]
 
 [sub_resource type="Resource" id="Resource_uus2q"]
 script = ExtResource("2_k73jn")
@@ -28,3 +29,6 @@ texture = ExtResource("2_m2ta7")
 
 [node name="ShieldComponent" type="Node" parent="." unique_id=278062279]
 script = ExtResource("3_k73jn")
+
+[node name="MeleeComponent" type="Node2D" parent="." unique_id=1450672231]
+script = ExtResource("4_melee")

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://5xlnav1nqrhj"]
 
 [ext_resource type="PackedScene" uid="uid://cbyjymsflivp4" path="res://player/player.tscn" id="1_haekg"]
+[ext_resource type="PackedScene" uid="uid://lcpeusd43rcq" path="res://enemies/melee.tscn" id="1_jymei"]
 [ext_resource type="PackedScene" uid="uid://d0chxl3evoy2n" path="res://enemies/dummy.tscn" id="2_oein3"]
 [ext_resource type="PackedScene" uid="uid://jrin763nowf3" path="res://states/StateObject.tscn" id="3_u3p1o"]
 [ext_resource type="Script" uid="uid://cyyn6sbhunfmn" path="res://states/StateTint.cs" id="4_ejsf8"]
@@ -8,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cx8u8nmdsfet3" path="res://enemies/shield_dummy.tscn" id="6_17ikd"]
 [ext_resource type="Script" uid="uid://b8ofs88ex5llb" path="res://enemies/EnemyData.cs" id="7_uh715"]
 [ext_resource type="PackedScene" uid="uid://ffi5ctui1l12" path="res://enemies/shooter.tscn" id="8_uh715"]
+[ext_resource type="PackedScene" uid="uid://c4m8yq2vn7wkt" path="res://enemies/one_sided.tscn" id="9_onesd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_haekg"]
 size = Vector2(142.5, 99.5)
@@ -18,6 +20,9 @@ DamageTakenByState = PackedFloat32Array(0, 1)
 metadata/_custom_type_script = "uid://b8ofs88ex5llb"
 
 [node name="TestArena" type="Node2D" unique_id=103936324]
+
+[node name="Melee" parent="." unique_id=1698638080 instance=ExtResource("1_jymei")]
+position = Vector2(593, 436)
 
 [node name="Player" parent="." unique_id=1769291408 instance=ExtResource("1_haekg")]
 position = Vector2(1097, 225)
@@ -35,7 +40,7 @@ collision_layer = 4
 position = Vector2(76, 145)
 shape = SubResource("RectangleShape2D_haekg")
 
-[node name="Dummy" parent="." unique_id=1698638080 instance=ExtResource("2_oein3")]
+[node name="Dummy" parent="." unique_id=580277224 instance=ExtResource("2_oein3")]
 position = Vector2(384, 147)
 
 [node name="StaticBody2D3" parent="." unique_id=1319494872 instance=ExtResource("3_u3p1o")]
@@ -59,5 +64,8 @@ Data = SubResource("Resource_k40l0")
 
 [node name="Shooter" parent="." unique_id=1846694467 instance=ExtResource("8_uh715")]
 position = Vector2(1228, 222)
+
+[node name="OneSided" parent="." unique_id=712045338 instance=ExtResource("9_onesd")]
+position = Vector2(850, 560)
 
 [editable path="StaticBody2D4"]

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c4m8yq2vn7wkt"]
+
+[ext_resource type="Script" uid="uid://kqxmxx6ajasp" path="res://enemies/Dummy.cs" id="1_jrtwk"]
+[ext_resource type="Script" uid="uid://b8ofs88ex5llb" path="res://enemies/EnemyData.cs" id="2_hp6a8"]
+[ext_resource type="Texture2D" uid="uid://dv0uhojvplh5b" path="res://icon.svg" id="3_r3lse"]
+[ext_resource type="Script" uid="uid://cuh7pb5irhfqa" path="res://enemies/components/MeleeComponent.cs" id="4_hp6a8"]
+
+[sub_resource type="Resource" id="Resource_uo6cn"]
+script = ExtResource("2_hp6a8")
+DamageTakenByState = PackedFloat32Array(1, 0)
+metadata/_custom_type_script = "uid://b8ofs88ex5llb"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xmspm"]
+size = Vector2(128, 128)
+
+[node name="OneSided" type="CharacterBody2D" unique_id=712045338]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_jrtwk")
+Data = SubResource("Resource_uo6cn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=160260675]
+texture = ExtResource("3_r3lse")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1510289796]
+position = Vector2(2, 1)
+shape = SubResource("RectangleShape2D_xmspm")
+
+[node name="MeleeComponent" type="Node2D" parent="." unique_id=1909348876]
+script = ExtResource("4_hp6a8")

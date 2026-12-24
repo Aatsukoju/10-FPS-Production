@@ -14,39 +14,32 @@ public partial class Enemy : CharacterBody2D, IHittable
 	protected int _health;
 	protected Sprite2D _sprite;
 	protected Vector2 _baseScale;
+	public Vector2 DesiredVelocity {get; set;}=Vector2.Zero;
 
 	public override void _Ready()
 	{
-		// TODO: _health = максимум з Data
         _health = Data.MaxHealth;
-		// TODO: знайти _sprite (див. Dummy.cs)
         _sprite = GetNode<Sprite2D>("Sprite2D");
         _baseScale = _sprite.Scale;
-		// TODO: підписатися на сигнал: StateManager.Instance.StateChanged += OnStateChanged;
         StateManager.Instance.StateChanged += OnStateChanged;
 	}
 
 	public override void _ExitTree()
 	{
-		// TODO: відписатися від сигналу (-=), інакше autoload триматиме посилання на мертвого ворога
         StateManager.Instance.StateChanged -= OnStateChanged;
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		// TODO: тертя + MoveAndSlide (як у Dummy)
-        Velocity = Velocity.MoveToward(Vector2.Zero, Data.Friction * (float)delta);
+		
+        Velocity = Velocity.MoveToward(DesiredVelocity, Data.Friction * (float)delta);
         MoveAndSlide();
 	}
 
 	public virtual void TakeHit(int damage, Vector2 knockback)
 	{
-		// TODO 1: множник із Data.DamageTakenByState[поточний стан]
-		// TODO 2: (пізніше) пропустити damage через усі дочірні IHitModifier
-		// TODO 3: відняти HP, EmitSignal(SignalName.HealthChanged, ...)
-		// TODO 4: відкидання + спалах (див. Dummy)
-		// TODO 5: якщо HP <= 0 → Die()
-        if(_health<=0) return; // якщо ворог уже мертвий, не обробляємо удари
+	
+        if(_health<=0) return;
         int state = StateManager.Instance.CurrentState;
         float[] multipliers = Data.DamageTakenByState;
         float multiplier = state < multipliers.Length ? multipliers[state] : 1f; // немає запису для стану = звичайна шкода
@@ -79,12 +72,10 @@ public partial class Enemy : CharacterBody2D, IHittable
         QueueFree();
 	}
 
-	// virtual → підкласи (Перевертень) зроблять override і змінять поведінку.
+	
 	protected virtual void OnStateChanged(int newState)
 	{
-		// TODO: короткий «здриг», щоб гравець бачив, що ворог відреагував
         Tween tween = CreateTween();
-        // Кроки одного tween ідуть по черзі: сплющити, потім повернути.
         tween.TweenProperty(_sprite, "scale", _baseScale * new Vector2(1.2f, 0.8f), Data.FlinchDuration / 2);
         tween.TweenProperty(_sprite, "scale", _baseScale, Data.FlinchDuration / 2);
 	}
