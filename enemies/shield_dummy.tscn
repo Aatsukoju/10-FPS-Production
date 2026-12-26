@@ -12,7 +12,7 @@ DamageTakenByState = PackedFloat32Array(0, 1)
 metadata/_custom_type_script = "uid://b8ofs88ex5llb"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57068"]
-size = Vector2(123, 120)
+size = Vector2(40, 40)
 
 [node name="Shield_dummy" type="CharacterBody2D" unique_id=1900964518]
 collision_layer = 4
@@ -21,10 +21,10 @@ script = ExtResource("1_uus2q")
 Data = SubResource("Resource_uus2q")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1120072310]
-position = Vector2(-1.5, -1)
 shape = SubResource("RectangleShape2D_57068")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=387551672]
+scale = Vector2(0.3125, 0.3125)
 texture = ExtResource("2_m2ta7")
 
 [node name="ShieldComponent" type="Node" parent="." unique_id=278062279]
@@ -32,3 +32,5 @@ script = ExtResource("3_k73jn")
 
 [node name="MeleeComponent" type="Node2D" parent="." unique_id=1450672231]
 script = ExtResource("4_melee")
+AttackRange = 45.0
+DetectRange = 220.0

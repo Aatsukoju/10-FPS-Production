@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://dhklh88r6a0yl"]
+
+[ext_resource type="Script" uid="uid://cyyn6sbhunfmn" path="res://states/StateTint.cs" id="1_3oxuh"]
+[ext_resource type="PackedScene" uid="uid://cbyjymsflivp4" path="res://player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://ffi5ctui1l12" path="res://enemies/shooter.tscn" id="3_shooter"]
+[ext_resource type="PackedScene" uid="uid://cx8u8nmdsfet3" path="res://enemies/shield_dummy.tscn" id="4_shield"]
+[ext_resource type="PackedScene" uid="uid://c4m8yq2vn7wkt" path="res://enemies/one_sided.tscn" id="5_onesd"]
+[ext_resource type="Script" path="res://levels/EnemyGroup.cs" id="6_group"]
+[ext_resource type="PackedScene" uid="uid://jrin763nowf3" path="res://states/StateObject.tscn" id="7_state"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_18hq3"]
+size = Vector2(1131, 77)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nvwu8"]
+size = Vector2(76, 678)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_block"]
+size = Vector2(64, 64)
+
+[node name="CombatArena" type="Node2D" unique_id=851316422]
+
+[node name="Floor" type="ColorRect" parent="." unique_id=830877286]
+z_index = -10
+z_as_relative = false
+offset_right = 1123.0
+offset_bottom = 656.0
+color = Color(0.19010419, 0.19010419, 0.19010419, 1)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=946330935]
+script = ExtResource("1_3oxuh")
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1942804924]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls" unique_id=460449790]
+position = Vector2(555.5, 28.5)
+shape = SubResource("RectangleShape2D_18hq3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls" unique_id=2041236888]
+position = Vector2(564, 617)
+shape = SubResource("RectangleShape2D_18hq3")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Walls" unique_id=422117112]
+position = Vector2(28, 329)
+shape = SubResource("RectangleShape2D_nvwu8")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Walls" unique_id=615194327]
+position = Vector2(1097, 319)
+shape = SubResource("RectangleShape2D_nvwu8")
+
+
+[node name="VisualTop" type="ColorRect" parent="Walls" unique_id=310000101]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 1121.0
+offset_bottom = 67.0
+mouse_filter = 2
+color = Color(0.36, 0.36, 0.44, 1)
+
+[node name="VisualBottom" type="ColorRect" parent="Walls" unique_id=310000102]
+offset_left = -1.5
+offset_top = 578.5
+offset_right = 1129.5
+offset_bottom = 655.5
+mouse_filter = 2
+color = Color(0.36, 0.36, 0.44, 1)
+
+[node name="VisualLeft" type="ColorRect" parent="Walls" unique_id=310000103]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 66.0
+offset_bottom = 668.0
+mouse_filter = 2
+color = Color(0.36, 0.36, 0.44, 1)
+
+[node name="VisualRight" type="ColorRect" parent="Walls" unique_id=310000104]
+offset_left = 1059.0
+offset_top = -20.0
+offset_right = 1135.0
+offset_bottom = 658.0
+mouse_filter = 2
+color = Color(0.36, 0.36, 0.44, 1)
+
+[node name="Block" type="StaticBody2D" parent="." unique_id=310000105]
+position = Vector2(550, 430)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Block" unique_id=310000106]
+shape = SubResource("RectangleShape2D_block")
+
+[node name="Visual" type="ColorRect" parent="Block" unique_id=310000107]
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.36, 0.36, 0.44, 1)
+
+[node name="StateBlock" parent="." unique_id=310000108 instance=ExtResource("7_state")]
+position = Vector2(550, 220)
+scale = Vector2(0.5, 0.5)
+
+[node name="Player" parent="." unique_id=530118842 instance=ExtResource("2_player")]
+position = Vector2(150, 490)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1377204915]
+script = ExtResource("6_group")
+
+[node name="Shooter" parent="Enemies" unique_id=204417763 instance=ExtResource("3_shooter")]
+position = Vector2(960, 150)
+
+[node name="Shieldbearer" parent="Enemies" unique_id=998230451 instance=ExtResource("4_shield")]
+position = Vector2(960, 330)
+
+[node name="OneSided" parent="Enemies" unique_id=1620935587 instance=ExtResource("5_onesd")]
+position = Vector2(960, 490)

@@ -11,7 +11,7 @@ script = ExtResource("2_5ftd6")
 metadata/_custom_type_script = "uid://b8ofs88ex5llb"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c142e"]
-size = Vector2(128, 128)
+size = Vector2(40, 40)
 
 [node name="Shooter" type="CharacterBody2D" unique_id=1846694467]
 collision_layer = 4
@@ -20,6 +20,7 @@ script = ExtResource("1_el8p4")
 Data = SubResource("Resource_gew2k")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2072445135]
+scale = Vector2(0.3125, 0.3125)
 texture = ExtResource("3_hhdeg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=334760939]

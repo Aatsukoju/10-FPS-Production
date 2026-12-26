@@ -10,7 +10,7 @@ script = ExtResource("2_hp6a8")
 metadata/_custom_type_script = "uid://b8ofs88ex5llb"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xmspm"]
-size = Vector2(128, 128)
+size = Vector2(40, 40)
 
 [node name="Melee" type="CharacterBody2D" unique_id=1698638080]
 position = Vector2(33, 63)
@@ -20,11 +20,13 @@ script = ExtResource("1_jrtwk")
 Data = SubResource("Resource_uo6cn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=160260675]
+scale = Vector2(0.3125, 0.3125)
 texture = ExtResource("3_r3lse")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1510289796]
-position = Vector2(2, 1)
 shape = SubResource("RectangleShape2D_xmspm")
 
 [node name="MeleeComponent" type="Node2D" parent="." unique_id=1909348876]
 script = ExtResource("4_hp6a8")
+AttackRange = 45.0
+DetectRange = 220.0
