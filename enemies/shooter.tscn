@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://b8ofs88ex5llb" path="res://enemies/EnemyData.cs" id="2_5ftd6"]
 [ext_resource type="PackedScene" uid="uid://d12ko3ck0r4k5" path="res://combat/projectiles/state_projectile.tscn" id="2_xxk6p"]
 [ext_resource type="Texture2D" uid="uid://dv0uhojvplh5b" path="res://icon.svg" id="3_hhdeg"]
+[ext_resource type="Script" uid="uid://dued0ltcejdmw" path="res://enemies/components/KeepDistanceComponent.cs" id="6_5ftd6"]
 
 [sub_resource type="Resource" id="Resource_gew2k"]
 script = ExtResource("2_5ftd6")
@@ -29,3 +30,6 @@ shape = SubResource("RectangleShape2D_c142e")
 [node name="ShooterComponent" type="Node2D" parent="." unique_id=879763667]
 script = ExtResource("1_ceg6t")
 ProjectileScene = ExtResource("2_xxk6p")
+
+[node name="KeepDistanceComponent" type="Node2D" parent="." unique_id=33516310]
+script = ExtResource("6_5ftd6")
