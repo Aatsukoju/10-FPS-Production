@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://dv0uhojvplh5b" path="res://icon.svg" id="2_m2ta7"]
 [ext_resource type="Script" uid="uid://dlv5peofvv5ps" path="res://enemies/components/ShieldComponent.cs" id="3_k73jn"]
 [ext_resource type="Script" uid="uid://cuh7pb5irhfqa" path="res://enemies/components/MeleeComponent.cs" id="4_melee"]
+[ext_resource type="PackedScene" path="res://enemies/components/health_bar.tscn" id="9_hpbar"]
+[ext_resource type="PackedScene" path="res://enemies/components/shield_bar.tscn" id="10_shbar"]
 
 [sub_resource type="Resource" id="Resource_uus2q"]
 script = ExtResource("2_k73jn")
@@ -34,3 +36,7 @@ script = ExtResource("3_k73jn")
 script = ExtResource("4_melee")
 AttackRange = 45.0
 DetectRange = 220.0
+
+[node name="HealthBar" parent="." instance=ExtResource("9_hpbar")]
+
+[node name="ShieldBar" parent="." instance=ExtResource("10_shbar")]

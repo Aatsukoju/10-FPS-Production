@@ -5,6 +5,7 @@ using Godot;
 // вирішує DamageTakenByState в EnemyData.
 public partial class ShieldComponent : Node, IHitModifier
 {
+	[Signal] public delegate void ShieldChangedEventHandler(int current,int max);
 	[Export] public int MaxShield { get; set; } = 3;
 	[Export] public int BreakState { get; set; } = 0;
 
@@ -22,7 +23,7 @@ public partial class ShieldComponent : Node, IHitModifier
 		if (state == BreakState)
 		{
 			_shield = Mathf.Max(_shield - damage, 0);
-			GD.Print($"Щит: {_shield}/{MaxShield}"); // тимчасово, для перевірки
+			EmitSignal(SignalName.ShieldChanged,_shield,MaxShield);
 		}
 		return 0; // щит був цілий на момент удару
 	}
