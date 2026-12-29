@@ -1,7 +1,7 @@
 using Godot;
 public partial class StateProjectile : Area2D
 {
-    [Export] public float Speed { get; set; } = 50f;
+    [Export] public float Speed { get; set; } = 200f;
     [Export] public float Lifetime { get; set; } = 5f;
     [Export] public Vector2 Direction { get; set; }= Vector2.Right;
     [Export] public int Damage { get; set; } = 1;
@@ -26,5 +26,22 @@ public partial class StateProjectile : Area2D
             hittable.TakeHit(Damage, Direction);
         }
         QueueFree();
+    }
+    // Викликати до AddChild: StateObject застосовує стан у своєму _Ready.
+    public void SetState(int state)
+    {
+        SetActiveStates(new[] { state });
+    }
+    // Небезпечний в усіх станах: перемикання не рятує, лише деш або укриття.
+    public void SetActiveInAllStates()
+    {
+        var all = new int[StateManager.Instance.StateCount];
+        for (int i = 0; i < all.Length; i++)
+            all[i] = i;
+        SetActiveStates(all);
+    }
+    private void SetActiveStates(int[] states)
+    {
+        GetNode<StateObject>("StateObject").ActiveInStates = states;
     }
 }
