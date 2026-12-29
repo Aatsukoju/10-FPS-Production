@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ffi5ctui1l12" path="res://enemies/shooter.tscn" id="3_shooter"]
 [ext_resource type="PackedScene" uid="uid://cx8u8nmdsfet3" path="res://enemies/shield_dummy.tscn" id="4_shield"]
 [ext_resource type="PackedScene" uid="uid://c4m8yq2vn7wkt" path="res://enemies/one_sided.tscn" id="5_onesd"]
-[ext_resource type="Script" path="res://levels/EnemyGroup.cs" id="6_group"]
+[ext_resource type="Script" uid="uid://b151ucaywb16i" path="res://levels/EnemyGroup.cs" id="6_group"]
 [ext_resource type="PackedScene" uid="uid://jrin763nowf3" path="res://states/StateObject.tscn" id="7_state"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_18hq3"]
@@ -46,7 +46,6 @@ shape = SubResource("RectangleShape2D_nvwu8")
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Walls" unique_id=615194327]
 position = Vector2(1097, 319)
 shape = SubResource("RectangleShape2D_nvwu8")
-
 
 [node name="VisualTop" type="ColorRect" parent="Walls" unique_id=310000101]
 offset_left = -10.0

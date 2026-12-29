@@ -1,7 +1,7 @@
 using Godot;
 public partial class StateProjectile : Area2D
 {
-    [Export] public float Speed { get; set; } = 200f;
+    [Export] public float Speed { get; set; } = 100f;
     [Export] public float Lifetime { get; set; } = 5f;
     [Export] public Vector2 Direction { get; set; }= Vector2.Right;
     [Export] public int Damage { get; set; } = 1;
